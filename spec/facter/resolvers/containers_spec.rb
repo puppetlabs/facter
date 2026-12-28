@@ -119,6 +119,20 @@ describe Facter::Resolvers::Containers do
     end
   end
 
+  context 'when hypervisor is wsl and it is discovered by environ' do
+    let(:cgroup_output) { load_fixture('cgroup_file').read }
+    let(:environ_output) { ['container=wsl'] }
+    let(:result) { { wsl: {} } }
+
+    it 'return wsl for vm' do
+      expect(containers_resolver.resolve(:vm)).to eq('wsl')
+    end
+
+    it 'return wsl info for hypervisor' do
+      expect(containers_resolver.resolve(:hypervisor)).to eq(result)
+    end
+  end
+
   context 'when hypervisor is illumos' do
     let(:cgroup_output) { nil }
     let(:environ_output) { ['container=zone'] }

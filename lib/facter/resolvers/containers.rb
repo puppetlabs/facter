@@ -84,6 +84,8 @@ module Facter
                    else
                      {}
                    end
+          when 'wsl'
+            vm = 'wsl'
           else
             log.debug("Container runtime '#{container}' is not recognized, ignoring")
             return nil
